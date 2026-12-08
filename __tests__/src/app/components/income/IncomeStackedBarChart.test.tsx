@@ -6,6 +6,11 @@ class TestResizeObserver {
     }
 
     observe(target: Element) {
+        Object.defineProperties(target, {
+            clientHeight: {configurable: true, value: 360},
+            clientWidth: {configurable: true, value: 760},
+        });
+
         const contentRect = {
             bottom: 360,
             height: 360,
